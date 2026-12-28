@@ -1,0 +1,42 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom
+ * idea: "Sunlight reflected in a blue iris opens onto a living bouquet" · vibe: "soft daylight through dew and silk"
+ * paper: oklch(16% 0.013 173) · accent: oklch(87% 0.072 10) · display: system-ui · body: system-ui
+ * nav: none · signature: iris light to lilies · states: first frame, playing, held, replay
+ * axes: dark/system/warm · posture: Restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, previewed the lashes at phone scale */
+/* Hallmark · hero-review: in-thread · two findings resolved, softened lashes and removed the skin seam */
+/* Hallmark · finish-review: in-thread · corrected leaf occlusion and replay states */
+@import url("./tokens.css");
+@import url("./base.css");
+
+html, body { height: 100%; overflow-x: clip; overscroll-behavior: none; }
+main { position: fixed; inset: 0; overflow: clip; isolation: isolate; }
+canvas, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.static { object-fit: contain; background: var(--color-paper); }
+button {
+  position: absolute;
+  right: max(var(--space-lg), env(safe-area-inset-right), var(--tg-content-safe-area-inset-right, 0px));
+  bottom: calc(var(--space-lg) + max(env(safe-area-inset-bottom), var(--tg-content-safe-area-inset-bottom, 0px)));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: var(--color-ink);
+  background: var(--color-well);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-micro) var(--ease-out);
+  animation: appear var(--dur-long) var(--ease-out);
+}
+button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (hover: hover) { button:hover { background: var(--color-paper-2); } }
+button:active { transform: scale(.93); }
+button:disabled { color: var(--color-muted); background: var(--color-paper-3); cursor: not-allowed; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  button { animation: none; transition: none; }
+  button:active { transform: none; }
+}
